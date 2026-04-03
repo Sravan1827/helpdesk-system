@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block container_class %}dashboard-container{% endblock %}
+
+{% block header %}{% endblock %}
+{% block flash_area %}{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+    <div class="profile-shell">
+        <aside class="profile-summary-card">
+            <div class="profile-summary-head">
+                <div class="profile-badge">Profile</div>
+                <h1>Personal Information</h1>
+                <p>Keep your account information accurate so tickets and updates stay linked to the right details.</p>
+            </div>
+
+            <div class="profile-summary-list">
+                <div class="profile-summary-item">
+                    <span>Name</span>
+                    <strong>{{ user.name }}</strong>
+                </div>
+                <div class="profile-summary-item">
+                    <span>Email</span>
+                    <strong>{{ user.email }}</strong>
+                </div>
+                <div class="profile-summary-item">
+                    <span>Department</span>
+                    <strong>{{ user.department }}</strong>
+                </div>
+            </div>
+
+            <a href="/dashboard" class="button profile-back-link">Back to Dashboard</a>
+        </aside>
+
+        <section class="profile-form-card">
+            <div class="profile-form-head">
+                <h2>Edit Your Profile</h2>
+                <p>Update the details shown in your helpdesk account.</p>
+            </div>
+
+            <div id="flash-message" class="auth-flash-area profile-flash-area">
+            {% for msg in get_flashed_messages() %}
+                <div class="flash auth-flash">{{msg}}</div>
+            {% endfor %}
+            </div>
+
+            <form method="POST" class="profile-form-grid">
+                <div class="profile-field profile-field-full">
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" value="{{ user.name }}" required>
+                </div>
+
+                <div class="profile-field profile-field-full">
+                    <label for="email">Email Address</label>
+                    <input id="email" value="{{ user.email }}" readonly>
+                </div>
+
+                <div class="profile-field">
+                    <label for="roll">Roll Number</label>
+                    <input id="roll" name="roll" value="{{ user.roll_number }}" required>
+                </div>
+
+                <div class="profile-field profile-field-full">
+                    <label for="dept">Department</label>
+                    <select id="dept" name="dept" required>
+                        <option {% if user.department == "CSE" %}selected{% endif %}>CSE</option>
+                        <option {% if user.department == "ECE" %}selected{% endif %}>ECE</option>
+                        <option {% if user.department == "IT" %}selected{% endif %}>IT</option>
+                        <option {% if user.department == "IOT" %}selected{% endif %}>IOT</option>
+                        <option {% if user.department == "EEE" %}selected{% endif %}>EEE</option>
+                        <option {% if user.department == "MECH" %}selected{% endif %}>MECH</option>
+                        <option {% if user.department == "CIVIL" %}selected{% endif %}>CIVIL</option>
+                        <option {% if user.department == "AIML" %}selected{% endif %}>AIML</option>
+                        <option {% if user.department == "DS" %}selected{% endif %}>DS</option>
+                        <option {% if user.department == "CS" %}selected{% endif %}>CS</option>
+                    </select>
+                </div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="profile-save-button">Save Changes</button>
+                    <a href="/dashboard" class="button profile-cancel-button">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</section>
+{% endblock %}

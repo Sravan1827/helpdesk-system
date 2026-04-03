@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Helpdesk System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+<!-- Added a page-level header block so the login page can hide the default top bar. -->
+{% block header %}
+<div class="header">
+    <h2 style="display:inline;">College Helpdesk</h2>
+
+    {% if session.get('user_id') %}
+        <a href="/logout" style="float:right;">Logout</a>
+    {% endif %}
+</div>
+{% endblock %}
+
+<!-- Added a page-level container hook for custom layouts like the redesigned auth screen. -->
+<div class="container {% block container_class %}{% endblock %}">
+
+{% block flash_area %}
+<div id="flash-message">
+{% for msg in get_flashed_messages() %}
+  <div class="flash">{{msg}}</div>
+{% endfor %}
+</div>
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+</div>
+
+<script>
+setTimeout(() => {
+    let flash = document.getElementById("flash-message");
+    if (flash) flash.style.display = "none";
+}, 3000);
+</script>
+
+</body>
+</html>

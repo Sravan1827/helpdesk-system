@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block container_class %}dashboard-container{% endblock %}
+
+{% block header %}{% endblock %}
+{% block flash_area %}{% endblock %}
+
+{% block content %}
+
+{% set counts = namespace(open=0, resolved=0) %}
+{% for t in tickets %}
+    {% if t.status == 'Completed' %}
+        {% set counts.resolved = counts.resolved + 1 %}
+    {% else %}
+        {% set counts.open = counts.open + 1 %}
+    {% endif %}
+{% endfor %}
+
+<section class="dashboard-surface dashboard-surface-wide">
+    <div class="dashboard-topbar dashboard-topbar-sample">
+        <div class="dashboard-intro-copy">
+            <h1>Dashboard</h1>
+            <p>Track your tickets, notifications, and quick actions in one place.</p>
+            <div class="dashboard-top-actions">
+                <a href="/edit_profile" class="button dashboard-top-primary-button">Edit Profile</a>
+                <a href="/create" class="button dashboard-top-primary-button">+ Create Ticket</a>
+            </div>
+        </div>
+
+        <a href="/logout" class="button dashboard-logout-button dashboard-logout-top">Logout</a>
+    </div>
+
+    <div id="flash-message" class="auth-flash-area dashboard-flash-area">
+    {% for msg in get_flashed_messages() %}
+        <div class="flash auth-flash">{{msg}}</div>
+    {% endfor %}
+    </div>
+
+    {# Simple stat fields like the reference image. #}
+    <div class="dashboard-stats-sample">
+        <div class="dashboard-stat-sample-card">
+            <span>Total Tickets</span>
+            <strong>{{ tickets|length }}</strong>
+        </div>
+
+        <div class="dashboard-stat-sample-card">
+            <span>Open Tickets</span>
+            <strong>{{ counts.open }}</strong>
+        </div>
+
+        <div class="dashboard-stat-sample-card">
+            <span>Resolved Tickets</span>
+            <strong>{{ counts.resolved }}</strong>
+        </div>
+    </div>
+
+    {# Simple white notification field. #}
+    <section class="dashboard-section-sample">
+        <div class="dashboard-section-head">
+            <h2>Notifications</h2>
+            <span class="dashboard-section-badge">{{ notifications|length }}</span>
+        </div>
+
+        {% if notifications %}
+          <div class="dashboard-clean-stack">
+            {% for n in notifications %}
+              <div class="dashboard-pill-card dashboard-pill-card-muted">
+                  <span class="dashboard-pill-dot" aria-hidden="true"></span>
+                  <p>{{ n.message }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="dashboard-empty-copy">No new notifications</p>
+        {% endif %}
+    </section>
+
+    {# Simple white tickets field. #}
+    <section class="dashboard-section-sample">
+        <div class="dashboard-section-head">
+            <h2>Your Tickets</h2>
+            <span class="dashboard-section-badge">{{ tickets|length }}</span>
+        </div>
+
+        {% if tickets %}
+          <div class="dashboard-clean-stack">
+            {% for t in tickets %}
+              <article class="dashboard-ticket-sample">
+                  <div class="dashboard-ticket-sample-top">
+                      <h3>{{ t.title }}</h3>
+                      <div class="dashboard-ticket-sample-tags">
+                          <span class="
+                          {% if t.priority == 'High' %}priority-high
+                          {% elif t.priority == 'Medium' %}priority-medium
+                          {% else %}priority-low{% endif %}">
+                          {{ t.priority }}
+                          </span>
+                          <span class="
+                          {% if t.status == 'Completed' %}status-completed
+                          {% elif t.status == 'In Progress' %}status-progress
+                          {% else %}status-open{% endif %}">
+                          {{ t.status }}
+                          </span>
+                      </div>
+                  </div>
+
+                  <div class="dashboard-ticket-sample-meta">
+                      <p><strong>Category:</strong> {{ t.category }}</p>
+                      <p><strong>Authority:</strong> {{ authority_lookup.get(t.authority_id, 'Not assigned yet') }}</p>
+                      <p><strong>Created:</strong> {{ t.created_at.strftime('%Y-%m-%d, %H:%M:%S.%f') if t.created_at else '' }}</p>
+                  </div>
+
+                  {# Small action buttons for each ticket. #}
+                  <div class="dashboard-ticket-sample-actions">
+                      <a href="/ticket/{{ t.id }}" class="button dashboard-soft-button dashboard-ticket-view-button">View</a>
+                      {% if t.status == "Completed" %}
+                        <a href="/feedback/{{ t.id }}" class="button dashboard-soft-button dashboard-ticket-feedback-button">Give Feedback</a>
+                      {% endif %}
+                  </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="dashboard-empty-copy">You haven't raised any tickets yet.</p>
+        {% endif %}
+    </section>
+</section>
+
+{% endblock %}

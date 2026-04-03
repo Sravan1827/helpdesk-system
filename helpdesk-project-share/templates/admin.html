@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block container_class %}dashboard-container{% endblock %}
+
+{% block header %}{% endblock %}
+{% block flash_area %}{% endblock %}
+
+{% block content %}
+
+{% set counts = namespace(open=0, resolved=0) %}
+{% for t in tickets %}
+    {% if t.status == 'Completed' %}
+        {% set counts.resolved = counts.resolved + 1 %}
+    {% else %}
+        {% set counts.open = counts.open + 1 %}
+    {% endif %}
+{% endfor %}
+
+<section class="dashboard-surface dashboard-surface-wide">
+    <div class="dashboard-topbar dashboard-topbar-sample">
+        <div class="dashboard-intro-copy">
+            <h1>Admin Dashboard</h1>
+            <p>Review tickets, search student issues, and open each request for action.</p>
+            <div class="dashboard-top-actions">
+                <a href="/admin" class="button dashboard-top-primary-button">All Tickets</a>
+            </div>
+        </div>
+
+        <a href="/logout" class="button dashboard-logout-button dashboard-logout-top">Logout</a>
+    </div>
+
+    <div id="flash-message" class="auth-flash-area dashboard-flash-area">
+    {% for msg in get_flashed_messages() %}
+        <div class="flash auth-flash">{{msg}}</div>
+    {% endfor %}
+    </div>
+
+    <div class="dashboard-stats-sample">
+        <div class="dashboard-stat-sample-card">
+            <span>Total Tickets</span>
+            <strong>{{ tickets|length }}</strong>
+        </div>
+
+        <div class="dashboard-stat-sample-card">
+            <span>Open Tickets</span>
+            <strong>{{ counts.open }}</strong>
+        </div>
+
+        <div class="dashboard-stat-sample-card">
+            <span>Resolved Tickets</span>
+            <strong>{{ counts.resolved }}</strong>
+        </div>
+    </div>
+
+    <section class="dashboard-section-sample">
+        <div class="dashboard-section-head">
+            <h2>Search Tickets</h2>
+            <span class="dashboard-section-badge">{{ tickets|length if search else 0 }}</span>
+        </div>
+
+        <form method="GET" class="dashboard-search-form">
+            <div class="ticket-view-field dashboard-search-field">
+                <label for="search">Student Name / Roll / Department</label>
+                <div class="dashboard-search-row">
+                    <input id="search" name="search" type="text" value="{{ search or '' }}" placeholder="Search by name, roll number, or department">
+                    <button type="submit" class="ticket-view-submit dashboard-search-button">Search</button>
+                    {% if search %}
+                    <a href="/admin" class="button ticket-view-cancel dashboard-search-clear">Clear</a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <section class="dashboard-section-sample">
+        <div class="dashboard-section-head">
+            <h2>All Tickets</h2>
+            <span class="dashboard-section-badge">{{ tickets|length }}</span>
+        </div>
+
+        {% if tickets %}
+          <div class="dashboard-clean-stack">
+            {% for t in tickets %}
+              <article class="dashboard-ticket-sample">
+                  <div class="dashboard-ticket-sample-top">
+                      <h3>{{ t.title }}</h3>
+                      <div class="dashboard-ticket-sample-tags">
+                          <span class="
+                          {% if t.priority == 'High' %}priority-high
+                          {% elif t.priority == 'Medium' %}priority-medium
+                          {% else %}priority-low{% endif %}">
+                          {{ t.priority }}
+                          </span>
+                          <span class="
+                          {% if t.status == 'Completed' %}status-completed
+                          {% elif t.status == 'In Progress' %}status-progress
+                          {% else %}status-open{% endif %}">
+                          {{ t.status }}
+                          </span>
+                      </div>
+                  </div>
+
+                  <div class="dashboard-ticket-sample-meta">
+                      <p><strong>Authority:</strong> {{ authority_lookup.get(t.authority_id, 'Not assigned yet') }}</p>
+                      <p><strong>Created:</strong> {{ t.created_at.strftime('%Y-%m-%d, %H:%M:%S.%f') if t.created_at else '' }}</p>
+                  </div>
+
+                  <div class="dashboard-ticket-sample-actions">
+                      <a href="/ticket/{{ t.id }}" class="button dashboard-soft-button dashboard-ticket-view-button">View</a>
+                  </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% if search %}
+            <p class="dashboard-empty-copy">No tickets found for "{{ search }}".</p>
+          {% else %}
+            <p class="dashboard-empty-copy">No tickets available.</p>
+          {% endif %}
+        {% endif %}
+    </section>
+</section>
+
+{% endblock %}

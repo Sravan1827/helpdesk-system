@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block container_class %}dashboard-container{% endblock %}
+
+{% block header %}{% endblock %}
+{% block flash_area %}{% endblock %}
+
+{% block content %}
+<section class="ticket-compose-layout">
+    <aside class="ticket-compose-side">
+        <div class="ticket-compose-badge">Feedback</div>
+
+        <div class="ticket-compose-copy">
+            <h1>Share Your Feedback</h1>
+            <p>Tell us how this ticket was handled so the support experience can keep improving.</p>
+        </div>
+
+        <div class="ticket-compose-tips">
+            <h2>Helpful Feedback</h2>
+            <ul>
+                <li>Mention if the issue was solved fully.</li>
+                <li>Say whether the response was quick and clear.</li>
+                <li>Add anything that could improve the process.</li>
+            </ul>
+        </div>
+
+        <a href="/ticket/{{ id }}" class="button ticket-compose-back">Back to Ticket</a>
+    </aside>
+
+    <section class="ticket-compose-panel">
+        <div class="ticket-compose-panel-head">
+            <h2>Feedback Form</h2>
+            <p>Submit your feedback for this completed ticket.</p>
+        </div>
+
+        <div id="flash-message" class="auth-flash-area ticket-compose-flash">
+        {% for msg in get_flashed_messages() %}
+            <div class="flash auth-flash">{{ msg }}</div>
+        {% endfor %}
+        </div>
+
+        <form method="POST" class="ticket-compose-form">
+            <div class="ticket-compose-field ticket-compose-field-full">
+                <label for="message">Your Feedback</label>
+                <textarea id="message" name="message" placeholder="Write your feedback here..." required></textarea>
+            </div>
+
+            <div class="ticket-compose-actions">
+                <button type="submit" class="ticket-compose-submit">Submit Feedback</button>
+                <a href="/ticket/{{ id }}" class="button ticket-compose-cancel">Cancel</a>
+            </div>
+        </form>
+    </section>
+</section>
+{% endblock %}

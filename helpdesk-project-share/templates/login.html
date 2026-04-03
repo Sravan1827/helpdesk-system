@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block body_class %}auth-page{% endblock %}
+{% block container_class %}auth-container{% endblock %}
+
+{% block header %}{% endblock %}
+{% block flash_area %}{% endblock %}
+
+{% block content %}
+
+<!-- Updated the login structure so the branding sits inside the white panel like the reference design. -->
+<section class="auth-layout">
+    <div class="auth-panel auth-panel-form">
+        <!-- Restored the original circular login-page icon while keeping the title beside it. -->
+        <div class="auth-brand">
+            <span class="auth-brand-logo" aria-hidden="true">
+                <span class="auth-brand-logo-dot"></span>
+            </span>
+            <span class="auth-brand-text">College Helpdesk</span>
+        </div>
+
+        <div class="auth-copy">
+            <h1>Login to Your Account</h1>
+            <p>Access your helpdesk account with your existing details.</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+            <!-- Added an auth-local flash area so login errors appear directly above the email field. -->
+            <div id="flash-message" class="auth-flash-area">
+            {% for msg in get_flashed_messages() %}
+                <div class="flash auth-flash">{{msg}}</div>
+            {% endfor %}
+            </div>
+
+            <!-- Added rounded email input styling hooks to mirror the design. -->
+            <div class="auth-field">
+                <label for="email">Email Address</label>
+                <input id="email" type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <!-- Added rounded password input styling hooks to mirror the design. -->
+            <div class="auth-field">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <!-- Added a full-width primary sign-in button like the reference. -->
+            <button type="submit" class="auth-submit">Sign In</button>
+        </form>
+
+        <!-- Added the inline register prompt beneath the form. -->
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="/register">Register</a>
+        </p>
+    </div>
+
+    <aside class="auth-panel auth-panel-cta">
+        <!-- Added the right-side signup callout panel from the target design. -->
+        <div class="auth-cta-content">
+            <h2>New Here?</h2>
+            <p>Create your account and start using the helpdesk portal with the same clean style.</p>
+            <a href="/register" class="auth-secondary-button">Sign Up</a>
+        </div>
+    </aside>
+</section>
+
+{% endblock %}

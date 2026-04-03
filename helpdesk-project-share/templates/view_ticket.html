@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block container_class %}dashboard-container{% endblock %}
+
+{% block header %}{% endblock %}
+{% block flash_area %}{% endblock %}
+
+{% block content %}
+
+{% set is_resolved = ticket.resolved_at or ticket.status == 'Completed' %}
+{% set display_status = 'Completed' if is_resolved else ('In Progress' if ticket.authority_id else 'Not Assigned') %}
+
+<section class="ticket-view-layout">
+    <section class="ticket-view-hero">
+        <div class="ticket-view-hero-copy">
+            <div class="ticket-view-badge">Ticket Journey</div>
+            <h1>{{ ticket.title }}</h1>
+            <p>Track how this helpdesk request moved from submission to action, completion, and feedback.</p>
+        </div>
+
+        <div class="ticket-view-hero-actions">
+            {% if session.get('role') == 'admin' %}
+                <a href="/admin" class="button ticket-view-back">Back to Admin</a>
+            {% else %}
+                <a href="/dashboard" class="button ticket-view-back">Back to Dashboard</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <div id="flash-message" class="auth-flash-area ticket-view-flash">
+    {% for msg in get_flashed_messages() %}
+        <div class="flash auth-flash">{{ msg }}</div>
+    {% endfor %}
+    </div>
+
+    <section class="ticket-view-summary-grid">
+        <article class="ticket-view-summary-card">
+            <span>Status</span>
+            <strong class="
+            {% if is_resolved %}status-completed
+            {% elif display_status == 'In Progress' %}status-progress
+            {% else %}status-open{% endif %}">{{ display_status }}</strong>
+        </article>
+
+        <article class="ticket-view-summary-card">
+            <span>Priority</span>
+            <strong class="
+            {% if ticket.priority == 'High' %}priority-high
+            {% elif ticket.priority == 'Medium' %}priority-medium
+            {% else %}priority-low{% endif %}">{{ ticket.priority }}</strong>
+        </article>
+
+        <article class="ticket-view-summary-card">
+            <span>Created</span>
+            <strong>{{ ticket.created_at.strftime('%Y-%m-%d, %H:%M:%S.%f') if ticket.created_at else '' }}</strong>
+        </article>
+
+        <article class="ticket-view-summary-card">
+            <span>Resolved</span>
+            <strong>{{ ticket.resolved_at.strftime('%Y-%m-%d, %H:%M:%S.%f') if ticket.resolved_at else "Not yet resolved" }}</strong>
+        </article>
+    </section>
+
+    <section class="ticket-view-timeline">
+        <article class="ticket-view-stage ticket-view-stage-complete">
+            <div class="ticket-view-stage-rail">
+                <span class="ticket-view-stage-dot"></span>
+                <span class="ticket-view-stage-line"></span>
+            </div>
+
+            <div class="ticket-view-stage-body">
+                <div class="ticket-view-stage-head">
+                    <div>
+                        <p class="ticket-view-stage-kicker">Step 01</p>
+                        <h2>Request Submitted</h2>
+                    </div>
+                    <span class="ticket-view-stage-state">Completed</span>
+                </div>
+
+                <p class="ticket-view-stage-copy">This ticket was created by the student and entered into the helpdesk workflow.</p>
+
+                <div class="ticket-view-detail-list">
+                    <div class="ticket-view-detail-row">
+                        <span>Issue Title</span>
+                        <p>{{ ticket.title }}</p>
+                    </div>
+
+                    <div class="ticket-view-detail-row">
+                        <span>Description</span>
+                        <p>{{ ticket.description }}</p>
+                    </div>
+
+                    <div class="ticket-view-detail-row">
+                        <span>Ticket ID</span>
+                        <p>#{{ ticket.id }}</p>
+                    </div>
+
+                    <div class="ticket-view-detail-row">
+                        <span>Created At</span>
+                        <p>{{ ticket.created_at.strftime('%Y-%m-%d, %H:%M:%S.%f') if ticket.created_at else "Not available" }}</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ticket-view-stage {% if ticket.authority_id %}ticket-view-stage-complete{% else %}ticket-view-stage-current{% endif %}">
+            <div class="ticket-view-stage-rail">
+                <span class="ticket-view-stage-dot"></span>
+                <span class="ticket-view-stage-line"></span>
+            </div>
+
+            <div class="ticket-view-stage-body">
+                <div class="ticket-view-stage-head">
+                    <div>
+                        <p class="ticket-view-stage-kicker">Step 02</p>
+                        <h2>Authority Assignment</h2>
+                    </div>
+                    <span class="ticket-view-stage-state">
+                        {% if ticket.authority_id %}Done{% else %}Not Assigned{% endif %}
+                    </span>
+                </div>
+
+                <p class="ticket-view-stage-copy">The request is routed to the responsible authority for review and action.</p>
+
+                <div class="ticket-view-detail-list">
+                    <div class="ticket-view-detail-row">
+                        <span>Assigned Authority</span>
+                        <p>{% if ticket.authority_id %}{% for a in authorities %}{% if a.id == ticket.authority_id %}{{ a.name }} ({{ a.department }}){% endif %}{% endfor %}{% else %}Not assigned yet{% endif %}</p>
+                    </div>
+
+                    <div class="ticket-view-detail-row">
+                        <span>Current Status</span>
+                        <p>{{ display_status }}</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ticket-view-stage {% if is_resolved %}ticket-view-stage-complete{% elif ticket.authority_id %}ticket-view-stage-current{% else %}ticket-view-stage-upcoming{% endif %}">
+            <div class="ticket-view-stage-rail">
+                <span class="ticket-view-stage-dot"></span>
+                <span class="ticket-view-stage-line"></span>
+            </div>
+
+            <div class="ticket-view-stage-body">
+                <div class="ticket-view-stage-head">
+                    <div>
+                        <p class="ticket-view-stage-kicker">Step 03</p>
+                        <h2>Work In Progress</h2>
+                    </div>
+                    <span class="ticket-view-stage-state">
+                        {% if display_status == 'In Progress' %}In Progress{% elif is_resolved %}Completed{% else %}Waiting{% endif %}
+                    </span>
+                </div>
+
+                <p class="ticket-view-stage-copy">This stage shows whether the issue is actively being handled or is still waiting to move ahead.</p>
+
+                <div class="ticket-view-detail-list">
+                    <div class="ticket-view-detail-row">
+                        <span>Progress</span>
+                        <p>{{ display_status }}</p>
+                    </div>
+
+                    <div class="ticket-view-detail-row">
+                        <span>Priority Level</span>
+                        <p>{{ ticket.priority }}</p>
+                    </div>
+                </div>
+
+                {% if session.get('role') == 'admin' %}
+                <div class="ticket-view-admin-block">
+                    <div class="ticket-view-section-head">
+                        <h3>Admin Controls</h3>
+                        <p>Assign the right authority and update progress as the request moves forward.</p>
+                    </div>
+
+                    <form method="POST" class="ticket-view-form">
+                        <div class="ticket-view-field">
+                            <label for="authority_id">Assign Authority</label>
+                            <select id="authority_id" name="authority_id">
+                                <!-- Allow admins to keep a ticket unassigned until the right authority is chosen. -->
+                                <option value="">Not Assigned</option>
+                                {% for a in authorities %}
+                                    <option value="{{ a.id }}" {% if ticket.authority_id == a.id %}selected{% endif %}>
+                                        {{ a.name }} ({{ a.department }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="ticket-view-field">
+                            <label for="status">Status</label>
+                            <select id="status" name="status" required>
+                                <option {% if ticket.status == "Not Assigned" %}selected{% endif %}>Not Assigned</option>
+                                <option {% if ticket.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                                <option {% if ticket.status == "Completed" %}selected{% endif %}>Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="ticket-view-actions">
+                            <button type="submit" class="ticket-view-submit">Update Ticket</button>
+                            <a href="/admin" class="button ticket-view-cancel">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </article>
+
+        <article class="ticket-view-stage {% if is_resolved %}ticket-view-stage-complete{% else %}ticket-view-stage-upcoming{% endif %}">
+            <div class="ticket-view-stage-rail">
+                <span class="ticket-view-stage-dot"></span>
+            </div>
+
+            <div class="ticket-view-stage-body">
+                <div class="ticket-view-stage-head">
+                    <div>
+                        <p class="ticket-view-stage-kicker">Step 04</p>
+                        <h2>Resolution And Feedback</h2>
+                    </div>
+                    <span class="ticket-view-stage-state">
+                        {% if is_resolved %}Completed{% else %}Upcoming{% endif %}
+                    </span>
+                </div>
+
+                <p class="ticket-view-stage-copy">Final resolution details and post-completion feedback appear here once the issue is closed or reviewed.</p>
+
+                <div class="ticket-view-detail-list">
+                    <div class="ticket-view-detail-row">
+                        <span>Resolved At</span>
+                        <p>{{ ticket.resolved_at.strftime('%Y-%m-%d, %H:%M:%S.%f') if ticket.resolved_at else "Not yet resolved" }}</p>
+                    </div>
+
+                    <div class="ticket-view-detail-row">
+                        <span>Feedback Entries</span>
+                        <p>{{ feedbacks|length }}</p>
+                    </div>
+                </div>
+
+                <div class="ticket-view-section ticket-view-section-soft">
+                    <div class="ticket-view-section-head">
+                        <h3>Feedback</h3>
+                        <p>Messages submitted after ticket completion or review.</p>
+                    </div>
+
+                    {% if feedbacks %}
+                    <div class="ticket-view-feedback-list">
+                        {% for f in feedbacks %}
+                        <article class="ticket-view-feedback-card">
+                            <span class="ticket-view-feedback-dot" aria-hidden="true"></span>
+                            <p>{{ f.message }}</p>
+                        </article>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="ticket-view-empty-copy">No feedback has been shared for this ticket yet.</p>
+                    {% endif %}
+                </div>
+
+                {% if session.get('role') == 'admin' %}
+                <div class="ticket-view-section ticket-view-section-soft">
+                    <div class="ticket-view-section-head">
+                        <h3>Student Details</h3>
+                        <p>Reference information for the student who raised this ticket.</p>
+                    </div>
+
+                    <div class="ticket-view-detail-list">
+                        <div class="ticket-view-detail-row">
+                            <span>Name</span>
+                            <p>{{ student.name }}</p>
+                        </div>
+
+                        <div class="ticket-view-detail-row">
+                            <span>Email</span>
+                            <p>{{ student.email }}</p>
+                        </div>
+
+                        <div class="ticket-view-detail-row">
+                            <span>Roll Number</span>
+                            <p>{{ student.roll_number }}</p>
+                        </div>
+
+                        <div class="ticket-view-detail-row">
+                            <span>Department</span>
+                            <p>{{ student.department }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </article>
+    </section>
+</section>
+
+{% endblock %}

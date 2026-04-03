@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block container_class %}dashboard-container{% endblock %}
+
+{% block header %}{% endblock %}
+{% block flash_area %}{% endblock %}
+
+{% block content %}
+
+<!-- Added a dedicated ticket composer layout so the create flow feels polished and focused. -->
+<section class="ticket-compose-layout">
+    <aside class="ticket-compose-side">
+        <!-- Added a compact page badge to give the module a clearer entry point. -->
+        <div class="ticket-compose-badge">Support Desk</div>
+
+        <div class="ticket-compose-copy">
+            <h1>Create a Ticket</h1>
+            <p>Share the issue clearly so the helpdesk team can route it faster and respond with the right support.</p>
+        </div>
+
+        <!-- Added lightweight guidance to make the form feel more intentional without requiring backend changes. -->
+        <div class="ticket-compose-tips">
+            <h2>Before You Submit</h2>
+            <ul>
+                <li>Use a short title that explains the issue immediately.</li>
+                <li>Describe what happened, where it happened, and when it started.</li>
+                <li>Choose the closest category so your request reaches the right team.</li>
+            </ul>
+        </div>
+
+        <a href="/dashboard" class="button ticket-compose-back">Back to Dashboard</a>
+    </aside>
+
+    <section class="ticket-compose-panel">
+        <div class="ticket-compose-panel-head">
+            <h2>Ticket Details</h2>
+            <p>Fill in the details below and submit your request for review.</p>
+        </div>
+
+        <!-- Added a local flash area so ticket creation messages appear directly above the form. -->
+        <div id="flash-message" class="auth-flash-area ticket-compose-flash">
+        {% for msg in get_flashed_messages() %}
+            <div class="flash auth-flash">{{ msg }}</div>
+        {% endfor %}
+        </div>
+
+        <!-- Kept the original field names so the existing POST handler continues to work unchanged. -->
+        <form method="POST" class="ticket-compose-form">
+            <div class="ticket-compose-field">
+                <label for="title">Title</label>
+                <input id="title" name="title" placeholder="Example: Wi-Fi not working in Block A lab" required>
+            </div>
+
+            <div class="ticket-compose-field">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Network">Network</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Hostel">Hostel</option>
+                    <option value="Canteen">Canteen</option>
+                    <option value="Security">Security</option>
+                    <!-- Added Management so tickets can also be routed to the management office. -->
+                    <option value="Management">Management</option>
+                </select>
+            </div>
+
+            <div class="ticket-compose-field ticket-compose-field-full">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Describe the issue, affected area, and any useful details for the support team..." required></textarea>
+            </div>
+
+            <div class="ticket-compose-actions">
+                <button type="submit" class="ticket-compose-submit">Submit Ticket</button>
+                <a href="/dashboard" class="button ticket-compose-cancel">Cancel</a>
+            </div>
+        </form>
+    </section>
+</section>
+
+{% endblock %}

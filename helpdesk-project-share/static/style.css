@@ -1,0 +1,2252 @@
+/* ðŸŒ General */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* ðŸ”· Container */
+.container {
+    width: 80%;
+    margin: auto;
+    margin-top: 30px;
+}
+
+/* ðŸ§¾ Card */
+.card {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ðŸ”˜ Buttons */
+button, a.button {
+    background: #007bff;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, a.button:hover {
+    background: #0056b3;
+}
+
+/* ðŸ”´ Status Colors */
+.status-open {
+    /* Use red for unassigned/open tickets so they stand out as needing action. */
+    color: #d92d20;
+    font-weight: bold;
+}
+
+.status-progress {
+    /* Blue reads clearly as "currently being worked on" without looking like an error. */
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.status-completed {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* ðŸ”¥ Priority Colors */
+.priority-high {
+    background: red;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+.priority-medium {
+    background: orange;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+.priority-low {
+    background: green;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+/* ðŸ” Search Bar */
+input[type="text"] {
+    padding: 8px;
+    width: 250px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* ðŸ“¢ Flash Messages */
+.flash {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.flash-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.flash-error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ðŸ§­ Header */
+.header {
+    background: #343a40;
+    color: white;
+    padding: 10px;
+}
+
+.header a {
+    color: white;
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+/* Updated the page background to a softer mint frame that matches the cleaner reference style. */
+body.auth-page {
+    min-height: 100vh;
+    padding: 26px 0;
+    background:
+        radial-gradient(circle at 7% 10%, rgba(196, 245, 228, 0.9), transparent 18%),
+        radial-gradient(circle at 93% 10%, rgba(214, 245, 193, 0.85), transparent 18%),
+        radial-gradient(circle at 8% 92%, rgba(192, 238, 221, 0.72), transparent 18%),
+        radial-gradient(circle at 92% 92%, rgba(215, 245, 192, 0.7), transparent 18%),
+        linear-gradient(135deg, #b9eee2 0%, #d8efbf 100%);
+}
+
+/* Updated the auth container to center the card cleanly without an extra top header. */
+.container.auth-container {
+    width: min(1240px, calc(100% - 54px));
+    margin: 0 auto;
+}
+
+/* Updated the login card to a cleaner, flatter frame that feels closer to the sample. */
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 680px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(88, 132, 112, 0.14);
+}
+
+/* Updated panel padding to match the airy spacing in the screenshot. */
+.auth-panel {
+    position: relative;
+    padding: 62px 74px;
+}
+
+/* Added left-panel layout for the login form content. */
+.auth-panel-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+/* Updated the in-panel brand row so the logo and College Helpdesk title stay side by side. */
+.auth-brand {
+    position: absolute;
+    top: 28px;
+    left: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+/* Added a small mint logo mark for the brand row. */
+.auth-brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #41c7bd 0%, #89cf4d 100%);
+    box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.26);
+}
+
+/* Added the inner logo dot to keep the icon simple and clean. */
+.auth-brand-logo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+
+/* Updated the brand text so College Helpdesk stays on one line beside the logo at its original size. */
+.auth-brand-text {
+    color: #5f6672;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+/* Updated the auth copy block so the login heading has cleaner spacing and better balance. */
+.auth-copy {
+    max-width: 520px;
+    margin: 0 auto 10px;
+}
+
+/* Updated heading styling to better match the reference proportions. */
+.auth-copy h1 {
+    margin: 20px 0 22px;
+    color: #1d2433;
+    font-size: clamp(2.9rem, 4.7vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.auth-copy p {
+    margin: 0 0 34px;
+    color: #7c8797;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Added stacked form spacing for the custom auth fields. */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Updated the register form width so the fields occupy more space across the left panel. */
+.auth-form-register {
+    width: min(100%, 620px);
+    margin: 0 auto;
+    gap: 16px;
+}
+
+/* Added field wrappers for the floating-label style inputs. */
+.auth-field {
+    position: relative;
+}
+
+.auth-field label {
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    padding: 0 10px;
+    background: #ffffff;
+    color: #56c3bc;
+    font-size: 0.95rem;
+    z-index: 1;
+}
+
+.auth-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #dde7f7;
+    color: #1f2937;
+    font-size: 1.05rem;
+    outline: none;
+}
+
+/* Added matching select styling so dropdowns blend with the custom auth inputs. */
+.auth-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #dde7f7;
+    color: #1f2937;
+    font-size: 1.05rem;
+    outline: none;
+    appearance: none;
+}
+
+.auth-field input:focus {
+    box-shadow: 0 0 0 3px rgba(86, 195, 188, 0.2);
+}
+
+.auth-field select:focus {
+    box-shadow: 0 0 0 3px rgba(86, 195, 188, 0.2);
+}
+
+/* Added an auth-page flash wrapper so messages appear neatly above the first field. */
+.auth-flash-area {
+    min-height: 0;
+    margin: 0 0 6px;
+}
+
+/* Added a softer auth flash style that fits the login and register form design. */
+.auth-flash {
+    margin: 0 0 8px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #fde7ea;
+    color: #b42318;
+    font-size: 0.96rem;
+    text-align: center;
+}
+
+/* Added the green gradient primary action button from the reference. */
+.auth-submit {
+    width: 100%;
+    margin-top: 18px;
+    padding: 16px 24px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #55b64a 0%, #8ccc47 100%);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* Added a slightly tighter register button rhythm so the longer page feels cleaner. */
+.auth-form-register .auth-submit {
+    margin-top: 12px;
+}
+
+.auth-submit:hover {
+    background: linear-gradient(90deg, #4ca542 0%, #7dba3f 100%);
+}
+
+/* Added the footer link area below the sign-in action. */
+.auth-footer {
+    margin: 22px 0 0;
+    color: #6b7280;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #2eb7b5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Updated register-specific copy sizing so the intro text aligns with the wider register form. */
+.auth-copy-register h1 {
+    font-size: clamp(2.45rem, 3.8vw, 3.35rem);
+    margin: 10px 0 16px;
+}
+
+.auth-copy-register p {
+    max-width: 620px;
+    margin-top: 0;
+    margin-bottom: 28px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Updated the register card height so the page looks smaller and more proportionate. */
+.auth-layout-register {
+    min-height: 660px;
+}
+
+/* Added a slightly tighter panel feel for the register form so it does not look overly tall. */
+.auth-layout-register .auth-panel-form {
+    padding-top: 54px;
+    padding-bottom: 42px;
+}
+
+/* Added register-specific footer spacing so the bottom area feels less loose. */
+.auth-layout-register .auth-footer {
+    margin-top: 18px;
+}
+
+/* Updated the teal signup panel to use softer shapes and a cleaner gradient like the reference. */
+.auth-panel-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 70% 58%, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0.05) 26%, transparent 27%),
+        radial-gradient(circle at 86% 82%, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 13%, transparent 14%),
+        linear-gradient(135deg, #36c6bd 0%, #52cfaa 100%);
+}
+
+.auth-panel-cta::before {
+    content: "";
+    position: absolute;
+    top: 62px;
+    left: 72px;
+    width: 140px;
+    height: 160px;
+    background: rgba(255, 255, 255, 0.07);
+    clip-path: polygon(25% 0, 100% 72%, 0 100%);
+}
+
+.auth-cta-content {
+    max-width: 420px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.auth-cta-content h2 {
+    margin: 0 0 18px;
+    font-size: clamp(2.7rem, 4.6vw, 4rem);
+    line-height: 1;
+}
+
+.auth-cta-content p {
+    margin: 0 auto 42px;
+    max-width: 320px;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Added the white secondary signup button shown on the right panel. */
+.auth-secondary-button {
+    display: inline-block;
+    min-width: 240px;
+    padding: 18px 30px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-secondary-button:hover {
+    background: #f4f7fb;
+}
+
+/* Updated tablet sizing so the card reduces gracefully before stacking. */
+@media (max-width: 1100px) {
+    .container.auth-container {
+        width: min(960px, calc(100% - 40px));
+    }
+
+    .auth-layout {
+        min-height: 600px;
+    }
+
+    .auth-layout-register {
+        min-height: 620px;
+    }
+
+    .auth-panel {
+        padding: 56px 38px;
+    }
+
+    .auth-brand {
+        left: 34px;
+    }
+}
+
+/* Updated responsive stacking so the layout still works well on smaller screens. */
+@media (max-width: 920px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .auth-panel {
+        padding: 44px 28px 36px;
+    }
+
+    .auth-layout-register .auth-panel-form {
+        padding-top: 40px;
+        padding-bottom: 32px;
+    }
+
+    .auth-brand {
+        position: static;
+        margin-bottom: 26px;
+        justify-content: center;
+    }
+
+    .auth-copy h1,
+    .auth-cta-content h2 {
+        font-size: clamp(2.5rem, 10vw, 3.3rem);
+    }
+
+    .auth-copy {
+        max-width: 100%;
+    }
+
+    .auth-cta-content p {
+        margin-bottom: 28px;
+    }
+}
+
+/* Added small-screen spacing so the login card remains neat and comfortable on phones. */
+@media (max-width: 600px) {
+    .container.auth-container {
+        width: calc(100% - 22px);
+    }
+
+    .auth-layout {
+        border-radius: 18px;
+    }
+
+    .auth-panel {
+        padding: 32px 18px 28px;
+    }
+
+    .auth-brand {
+        gap: 10px;
+    }
+
+    .auth-brand-text {
+        font-size: 18px;
+    }
+
+
+    .auth-field input,
+    .auth-submit,
+    .auth-secondary-button {
+        font-size: 0.98rem;
+    }
+
+    .auth-secondary-button {
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Added a dedicated dashboard background so the redesigned page feels lighter and more polished. */
+body.dashboard-page {
+    background:
+        radial-gradient(circle at 8% 10%, rgba(196, 245, 228, 0.92), transparent 18%),
+        radial-gradient(circle at 92% 12%, rgba(214, 245, 193, 0.88), transparent 18%),
+        radial-gradient(circle at 10% 88%, rgba(192, 238, 221, 0.72), transparent 18%),
+        radial-gradient(circle at 90% 86%, rgba(215, 245, 192, 0.72), transparent 20%),
+        linear-gradient(135deg, #b9eee2 0%, #d8efbf 100%);
+    background-attachment: fixed;
+}
+
+/* Updated the dashboard container width to give the new layout enough room. */
+.container.dashboard-container {
+    width: min(1220px, calc(100% - 72px));
+    margin: 0 auto;
+    padding: 32px 0 36px;
+}
+
+/* Added a stacked dashboard layout with generous spacing between the hero and content sections. */
+.dashboard-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Added the top dashboard hero area with the mint rounded shape from the reference. */
+.dashboard-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 280px);
+    gap: 24px;
+    padding: 34px;
+    border-radius: 28px;
+    background: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(88, 132, 112, 0.08);
+}
+
+/* Added a decorative mint panel that mirrors the provided rounded block mockup. */
+.dashboard-hero-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(270px, 42%);
+    height: 100%;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    background: linear-gradient(180deg, #b5efe1 0%, #d1f0d9 100%);
+}
+
+.dashboard-hero-copy,
+.dashboard-stats {
+    position: relative;
+    z-index: 1;
+}
+
+/* Added spacing and readable text styling over the hero panel. */
+.dashboard-hero-copy {
+    padding-left: clamp(120px, 22vw, 210px);
+}
+
+.dashboard-eyebrow {
+    margin: 0 0 10px;
+    color: #3ca89b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.dashboard-hero-copy h1 {
+    margin: 0 0 12px;
+    color: #1b2430;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.05;
+}
+
+.dashboard-subtitle {
+    max-width: 560px;
+    margin: 0;
+    color: #667085;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Added dashboard action spacing and softer button variants. */
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+a.button.dashboard-button-primary,
+a.button.dashboard-button-secondary {
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+a.button.dashboard-button-primary {
+    background: linear-gradient(90deg, #39beb5 0%, #79cb79 100%);
+}
+
+a.button.dashboard-button-primary:hover {
+    background: linear-gradient(90deg, #2fb0a7 0%, #69bb69 100%);
+}
+
+a.button.dashboard-button-secondary {
+    background: #edf7f4;
+    color: #25544d;
+}
+
+a.button.dashboard-button-secondary:hover {
+    background: #dff0eb;
+}
+
+/* Added compact stat tiles on the right side of the hero. */
+.dashboard-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: center;
+}
+
+.dashboard-stat-card {
+    padding: 20px 22px;
+    border-radius: 20px;
+    background: #f8fbfa;
+    border: 1px solid #e5efec;
+}
+
+.dashboard-stat-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #667085;
+    font-size: 0.9rem;
+}
+
+.dashboard-stat-card strong {
+    color: #17212d;
+    font-size: 2rem;
+}
+
+/* Added a clean two-section content grid below the hero. */
+.dashboard-sections {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 24px;
+}
+
+.dashboard-panel {
+    padding: 26px;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 14px 34px rgba(88, 132, 112, 0.07);
+}
+
+.dashboard-panel-heading h2 {
+    margin: 0 0 18px;
+    color: #1b2430;
+    font-size: 1.25rem;
+}
+
+.dashboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Added softer cards for dashboard items so the page reads as one cohesive design. */
+.dashboard-item-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #f9fbfb;
+    border: 1px solid #e8efed;
+}
+
+.dashboard-item-card-soft {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.dashboard-item-card-soft p {
+    margin: 0;
+    color: #344054;
+    line-height: 1.6;
+}
+
+.dashboard-item-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #dff4ec;
+    color: #2f8f80;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dashboard-ticket-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dashboard-ticket-top h3 {
+    margin: 0;
+    color: #18212f;
+    font-size: 1.08rem;
+}
+
+.dashboard-ticket-meta {
+    margin-top: 14px;
+    color: #5f6b7a;
+    line-height: 1.7;
+}
+
+.dashboard-ticket-meta p {
+    margin: 0;
+}
+
+.dashboard-ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.dashboard-empty {
+    margin: 0;
+    color: #667085;
+    line-height: 1.7;
+}
+
+/* Updated dashboard responsiveness so the decorative shape and content still work on smaller screens. */
+@media (max-width: 920px) {
+    .dashboard-hero,
+    .dashboard-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-hero-copy {
+        padding-left: 110px;
+    }
+
+    .dashboard-stats {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 640px) {
+    .container.dashboard-container {
+        width: calc(100% - 22px);
+        margin: 22px auto;
+    }
+
+    .dashboard-hero,
+    .dashboard-panel {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .dashboard-hero-shape {
+        width: 140px;
+    }
+
+    .dashboard-hero-copy {
+        padding-left: 74px;
+    }
+
+    .dashboard-actions,
+    .dashboard-ticket-actions,
+    .dashboard-stats {
+        flex-direction: column;
+    }
+
+    a.button.dashboard-button-primary,
+    a.button.dashboard-button-secondary {
+        text-align: center;
+    }
+}
+
+/* Added a dashboard surface that matches the login page's soft rounded card language without copying its split layout. */
+.dashboard-surface {
+    background: transparent;
+    border-radius: 0;
+    padding: 18px 0 34px;
+    box-shadow: none;
+}
+
+.dashboard-topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 34px;
+}
+
+.dashboard-brand {
+    position: static;
+}
+
+.dashboard-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Added a clean dashboard intro row that borrows the login page's spacing and typography. */
+.dashboard-intro {
+    margin-bottom: 26px;
+}
+
+.dashboard-intro-copy {
+    max-width: 640px;
+}
+
+.dashboard-kicker {
+    margin: 0 0 12px;
+    color: #56c3bc;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.dashboard-intro-copy h1 {
+    margin: 0 0 14px;
+    color: #1d2433;
+    font-size: clamp(2.5rem, 4.6vw, 3.7rem);
+    line-height: 1.05;
+}
+
+.dashboard-intro-copy p {
+    margin: 0;
+    color: #7c8797;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Added dashboard button variants that stay visually aligned with the login controls. */
+.dashboard-soft-button {
+    background: #dde7f7;
+    color: #1f2937;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.dashboard-soft-button:hover {
+    background: #cfdcf2;
+}
+
+.dashboard-top-actions .dashboard-soft-button,
+.dashboard-top-actions .dashboard-top-primary-button,
+.dashboard-top-actions .dashboard-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 22px;
+    box-sizing: border-box;
+}
+
+.dashboard-top-primary-button {
+    background: linear-gradient(90deg, #28b8a7 0%, #4dc76a 100%);
+    color: #ffffff;
+    border: 0;
+    box-shadow: 0 10px 22px rgba(53, 185, 128, 0.22);
+}
+
+.dashboard-top-primary-button:hover {
+    background: linear-gradient(90deg, #23a998 0%, #42ba60 100%);
+    color: #ffffff;
+}
+
+a.button.dashboard-top-primary-button {
+    background: linear-gradient(90deg, #28b8a7 0%, #4dc76a 100%);
+    color: #ffffff;
+    border: 0;
+}
+
+a.button.dashboard-top-primary-button:hover {
+    background: linear-gradient(90deg, #23a998 0%, #42ba60 100%);
+    color: #ffffff;
+}
+
+.dashboard-logout-button {
+    background: #ffffff;
+    color: #253142;
+    box-shadow: 0 10px 24px rgba(88, 132, 112, 0.1);
+}
+
+.dashboard-logout-button:hover {
+    background: #f6f8fb;
+}
+
+.dashboard-logout-top {
+    flex-shrink: 0;
+}
+
+.dashboard-flash-area {
+    margin-bottom: 18px;
+}
+
+/* Simple white stat fields for the user dashboard. */
+.dashboard-stats-sample {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.dashboard-stat-sample-card {
+    padding: 20px 24px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #eef2ef;
+}
+
+.dashboard-stat-sample-card span {
+    display: block;
+    margin-bottom: 10px;
+    color: #8b93a1;
+    font-size: .95rem;
+}
+
+.dashboard-stat-sample-card strong {
+    color: #17353a;
+    font-size: 2.3rem;
+    line-height: 1;
+}
+
+/* Simple white fields for notifications and tickets. */
+.dashboard-section-sample {
+    padding: 18px 20px;
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid #eef2ef;
+}
+
+.dashboard-section-sample + .dashboard-section-sample {
+    margin-top: 16px;
+}
+
+.dashboard-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.dashboard-section-head h2 {
+    margin: 0;
+    color: #17353a;
+    font-size: 1.05rem;
+}
+
+.dashboard-section-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #f3faf6;
+    color: #4e7370;
+    font-weight: 700;
+}
+
+.dashboard-clean-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Keep inner cards plain and compact. */
+.dashboard-pill-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #edf2ef;
+}
+
+.dashboard-pill-card p {
+    margin: 0;
+    color: #415262;
+    font-size: .94rem;
+    line-height: 1.5;
+}
+
+.dashboard-pill-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #8fd4b0;
+    flex-shrink: 0;
+}
+
+.dashboard-pill-card-muted {
+    background: #fff;
+}
+
+/* Updated dashboard tickets to match the clean reference card layout. */
+.dashboard-ticket-sample {
+    padding: 28px 28px 24px;
+    border-radius: 28px;
+    background: #fff;
+    border: 1px solid #e8eef3;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.dashboard-ticket-sample-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.dashboard-ticket-sample-top h3 {
+    margin: 0;
+    color: #17353a;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dashboard-ticket-sample-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Keep the priority pill and status text looking like the screenshot. */
+.dashboard-ticket-sample-tags .priority-high,
+.dashboard-ticket-sample-tags .priority-medium,
+.dashboard-ticket-sample-tags .priority-low {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: .9rem;
+    line-height: 1.1;
+}
+
+.dashboard-ticket-sample-tags .status-open,
+.dashboard-ticket-sample-tags .status-progress,
+.dashboard-ticket-sample-tags .status-completed {
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.dashboard-ticket-sample-meta {
+    margin-top: 18px;
+    color: #667085;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.dashboard-ticket-sample-meta p {
+    margin: 0 0 2px;
+}
+
+.dashboard-ticket-sample-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* Keep the ticket action buttons compact and easy to scan. */
+.dashboard-ticket-view-button,
+.dashboard-ticket-feedback-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 66px;
+    min-height: 32px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: .95rem;
+    font-weight: 700;
+    color: #ffffff;
+    border: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    text-align: center;
+}
+
+.dashboard-ticket-view-button {
+    background: linear-gradient(180deg, #1f86f7 0%, #1478ea 100%);
+    color: #ffffff;
+}
+
+.dashboard-ticket-view-button:hover {
+    background: linear-gradient(180deg, #1677ea 0%, #106cda 100%);
+    color: #ffffff;
+}
+
+.dashboard-ticket-feedback-button {
+    background: linear-gradient(90deg, #28b8a7 0%, #4dc76a 100%);
+    color: #ffffff;
+}
+
+.dashboard-ticket-feedback-button:hover {
+    background: linear-gradient(90deg, #23a998 0%, #42ba60 100%);
+    color: #ffffff;
+}
+
+.dashboard-empty-copy {
+    margin: 0;
+    color: #667085;
+    line-height: 1.7;
+}
+
+.dashboard-search-field input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid #d8e6e2;
+    border-radius: 16px;
+    background: #f8fbfb;
+    color: #1f2937;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.dashboard-search-field input:focus {
+    border-color: #4ebaa3;
+    box-shadow: 0 0 0 4px rgba(78, 186, 163, 0.16);
+    background: #ffffff;
+}
+
+.dashboard-search-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.dashboard-search-row input {
+    flex: 1;
+}
+
+.dashboard-search-button,
+.dashboard-search-clear {
+    flex-shrink: 0;
+    min-width: 110px;
+}
+
+/* Added responsive layout adjustments for the simplified dashboard composition. */
+@media (max-width: 980px) {
+    .dashboard-stats-sample {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .container.dashboard-container {
+        width: calc(100% - 20px);
+        padding: 18px 0 28px;
+    }
+
+    .dashboard-surface {
+        padding-top: 6px;
+    }
+
+    .dashboard-intro-copy h1 {
+        font-size: clamp(2.2rem, 11vw, 3rem);
+    }
+
+    .dashboard-top-actions,
+    .dashboard-ticket-clean-actions,
+    .dashboard-ticket-sample-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .dashboard-search-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-search-button,
+    .dashboard-search-clear {
+        width: 100%;
+    }
+
+    .dashboard-soft-button,
+    .dashboard-top-primary-button,
+    .dashboard-logout-button {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .dashboard-logout-top {
+        width: 100%;
+    }
+
+    .dashboard-ticket-sample-top,
+    .dashboard-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-ticket-sample-tags {
+        justify-content: flex-start;
+    }
+
+    .dashboard-ticket-view-button,
+    .dashboard-ticket-feedback-button {
+        width: auto;
+        min-width: 66px;
+        align-self: flex-start;
+    }
+
+    .dashboard-panel-clean {
+        padding: 18px;
+    }
+}
+
+/* Added a dedicated edit-profile layout so the page feels like a polished account settings screen. */
+.profile-page {
+    padding: 18px 0 28px;
+}
+
+.profile-shell {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1080px;
+    margin: 0 auto;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.profile-summary-card,
+.profile-form-card {
+    border-radius: 24px;
+    box-shadow: 0 18px 42px rgba(88, 132, 112, 0.12);
+    min-height: 560px;
+}
+
+.profile-summary-card {
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(47, 187, 160, 0.96) 0%, rgba(109, 204, 127, 0.96) 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.profile-summary-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.profile-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.profile-summary-card h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+    line-height: 1.05;
+}
+
+.profile-summary-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+.profile-summary-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 14px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.profile-summary-item {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.profile-summary-item span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.profile-summary-item strong {
+    color: #ffffff;
+    font-size: 1.06rem;
+}
+
+a.button.profile-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 88%;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.98);
+    color: #24685f;
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-top: auto;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 10px 24px rgba(26, 83, 66, 0.12);
+}
+
+a.button.profile-back-link:hover {
+    background: #ffffff;
+    color: #1e5a52;
+    box-shadow: 0 14px 28px rgba(26, 83, 66, 0.16);
+}
+
+.profile-form-card {
+    padding: 18px 20px 20px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.profile-form-head {
+    margin-bottom: 20px;
+}
+
+.profile-form-head h2 {
+    margin: 0 0 4px;
+    color: #17353a;
+    font-size: 1.48rem;
+    line-height: 1.2;
+}
+
+.profile-form-head p {
+    margin: 0;
+    color: #6b7785;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.profile-flash-area {
+    margin-bottom: 12px;
+}
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1;
+    align-content: space-between;
+    gap: 14px 18px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-field-full {
+    grid-column: 1 / -1;
+}
+
+.profile-field label {
+    color: #244148;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.profile-field input,
+.profile-field select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 58px;
+    padding: 14px 18px;
+    border: 1px solid #d8e6e2;
+    border-radius: 16px;
+    background: #f8fbfb;
+    color: #1f2937;
+    font-size: 0.98rem;
+    outline: none;
+}
+
+.profile-field input:focus,
+.profile-field select:focus {
+    border-color: #4ebaa3;
+    box-shadow: 0 0 0 4px rgba(78, 186, 163, 0.16);
+    background: #ffffff;
+}
+
+.profile-field input[readonly] {
+    background: #eef4f3;
+    color: #6b7280;
+}
+
+.profile-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+    margin-top: auto;
+}
+
+.profile-save-button,
+a.button.profile-cancel-button {
+    min-width: 168px;
+    min-height: 52px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-sizing: border-box;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.profile-save-button {
+    border: 0;
+    background: linear-gradient(90deg, #29b99d 0%, #49c36f 100%);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.profile-save-button:hover {
+    background: linear-gradient(90deg, #24aa90 0%, #3eb665 100%);
+}
+
+a.button.profile-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef8f1;
+    color: #2f5d59;
+    box-shadow: 0 8px 18px rgba(88, 132, 112, 0.08);
+}
+
+a.button.profile-cancel-button:hover {
+    background: #e1f0e6;
+}
+
+/* Added a polished two-panel layout for the Create Ticket screen. */
+.ticket-compose-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Added a gradient guidance panel so the page feels more purposeful and premium. */
+.ticket-compose-side,
+.ticket-compose-panel {
+    border-radius: 26px;
+    box-shadow: 0 18px 42px rgba(88, 132, 112, 0.12);
+}
+
+.ticket-compose-side {
+    padding: 26px 24px;
+    background: linear-gradient(180deg, rgba(47, 187, 160, 0.97) 0%, rgba(109, 204, 127, 0.97) 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Added a small badge to mirror the cleaner module labels used elsewhere in the app. */
+.ticket-compose-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ticket-compose-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket-compose-copy h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+    line-height: 1.05;
+}
+
+.ticket-compose-copy p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* Added a structured tips card to make the side panel feel informative rather than decorative. */
+.ticket-compose-tips {
+    padding: 20px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ticket-compose-tips h2 {
+    margin: 0 0 12px;
+    font-size: 1.02rem;
+    color: #ffffff;
+}
+
+.ticket-compose-tips ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.55;
+}
+
+/* Added a softer back action that stays readable on the gradient panel. */
+a.button.ticket-compose-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 50px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #245d58;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(26, 83, 66, 0.12);
+}
+
+a.button.ticket-compose-back:hover {
+    background: #ffffff;
+    color: #1d524b;
+}
+
+/* Added a brighter form panel so the main input area feels crisp and professional. */
+.ticket-compose-panel {
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+}
+
+.ticket-compose-panel-head {
+    margin-bottom: 18px;
+}
+
+.ticket-compose-panel-head h2 {
+    margin: 0 0 6px;
+    color: #17353a;
+    font-size: 1.45rem;
+    line-height: 1.2;
+}
+
+.ticket-compose-panel-head p {
+    margin: 0;
+    color: #6b7785;
+    font-size: 0.96rem;
+    line-height: 1.55;
+}
+
+.ticket-compose-flash {
+    margin-bottom: 14px;
+}
+
+/* Added a compact two-column form that keeps the primary textarea full width. */
+.ticket-compose-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ticket-compose-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ticket-compose-field-full {
+    grid-column: 1 / -1;
+}
+
+.ticket-compose-field label {
+    color: #244148;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.ticket-compose-field input,
+.ticket-compose-field select,
+.ticket-compose-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d8e6e2;
+    border-radius: 16px;
+    background: #f8fbfb;
+    color: #1f2937;
+    font-size: 0.98rem;
+    outline: none;
+}
+
+.ticket-compose-field input,
+.ticket-compose-field select {
+    min-height: 58px;
+    padding: 14px 18px;
+}
+
+.ticket-compose-field textarea {
+    min-height: 190px;
+    padding: 16px 18px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.ticket-compose-field input:focus,
+.ticket-compose-field select:focus,
+.ticket-compose-field textarea:focus {
+    border-color: #4ebaa3;
+    box-shadow: 0 0 0 4px rgba(78, 186, 163, 0.16);
+    background: #ffffff;
+}
+
+/* Added dashboard-aligned actions so the module feels consistent with the rest of the app. */
+.ticket-compose-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+.ticket-compose-submit,
+a.button.ticket-compose-cancel {
+    min-height: 52px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.ticket-compose-submit {
+    border: 0;
+    background: linear-gradient(90deg, #29b99d 0%, #49c36f 100%);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.ticket-compose-submit:hover {
+    background: linear-gradient(90deg, #24aa90 0%, #3eb665 100%);
+}
+
+a.button.ticket-compose-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef8f1;
+    color: #2f5d59;
+    box-shadow: 0 8px 18px rgba(88, 132, 112, 0.08);
+}
+
+a.button.ticket-compose-cancel:hover {
+    background: #e1f0e6;
+}
+
+/* Rebuilt the view-ticket screen as a timeline so the request reads like a clear workflow journey. */
+.ticket-view-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.ticket-view-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 28px 30px;
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at top right, rgba(84, 195, 173, 0.18), transparent 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 252, 248, 0.98) 100%);
+    box-shadow: 0 20px 46px rgba(88, 132, 112, 0.1);
+}
+
+.ticket-view-hero-copy {
+    max-width: 760px;
+}
+
+.ticket-view-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(53, 184, 159, 0.12);
+    color: #278677;
+    border: 1px solid rgba(53, 184, 159, 0.16);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ticket-view-hero-copy h1 {
+    margin: 16px 0 12px;
+    color: #163238;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.02;
+}
+
+.ticket-view-hero-copy p {
+    margin: 0;
+    max-width: 660px;
+    color: #667784;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.ticket-view-hero-actions {
+    display: flex;
+    align-items: center;
+}
+
+a.button.ticket-view-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #163238;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 14px 28px rgba(22, 50, 56, 0.12);
+}
+
+a.button.ticket-view-back:hover {
+    background: #0f262b;
+}
+
+.ticket-view-flash {
+    margin-bottom: -4px;
+}
+
+.ticket-view-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ticket-view-summary-card {
+    padding: 20px 22px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #e3ede8;
+    box-shadow: 0 14px 34px rgba(88, 132, 112, 0.08);
+}
+
+.ticket-view-summary-card span {
+    display: block;
+    margin-bottom: 10px;
+    color: #6a7f88;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ticket-view-summary-card strong {
+    display: inline-block;
+    color: #1f2937;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.ticket-view-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ticket-view-stage {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+}
+
+.ticket-view-stage-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 18px;
+}
+
+.ticket-view-stage-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #d7e5e0;
+    border: 4px solid #ffffff;
+    box-shadow: 0 0 0 1px #d4e4de;
+}
+
+.ticket-view-stage-line {
+    width: 4px;
+    flex: 1;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #d9e8e2 0%, #edf4f0 100%);
+    min-height: 100%;
+}
+
+.ticket-view-stage-body {
+    padding: 24px 26px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid #dfeae5;
+    box-shadow: 0 18px 42px rgba(88, 132, 112, 0.08);
+}
+
+.ticket-view-stage-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.ticket-view-stage-kicker {
+    margin: 0 0 7px;
+    color: #56a69a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.ticket-view-stage-head h2,
+.ticket-view-section-head h3 {
+    margin: 0;
+    color: #163238;
+    font-size: 1.28rem;
+    line-height: 1.2;
+}
+
+.ticket-view-stage-state {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #edf7f3;
+    color: #2f6d63;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ticket-view-stage-copy {
+    margin: 0 0 18px;
+    color: #667784;
+    font-size: 0.97rem;
+    line-height: 1.65;
+}
+
+.ticket-view-stage-complete .ticket-view-stage-dot {
+    background: linear-gradient(180deg, #2db99d 0%, #59c876 100%);
+    box-shadow: 0 0 0 1px rgba(57, 177, 141, 0.18);
+}
+
+.ticket-view-stage-complete .ticket-view-stage-line {
+    background: linear-gradient(180deg, #56c3bc 0%, #a6ddbf 100%);
+}
+
+.ticket-view-stage-current .ticket-view-stage-dot {
+    background: #f6d66f;
+    box-shadow: 0 0 0 1px rgba(234, 191, 60, 0.24);
+}
+
+.ticket-view-stage-current .ticket-view-stage-body {
+    border-color: #d8ebe3;
+    box-shadow: 0 22px 48px rgba(88, 132, 112, 0.12);
+}
+
+.ticket-view-stage-upcoming .ticket-view-stage-body {
+    background: rgba(250, 252, 251, 0.96);
+}
+
+.ticket-view-detail-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ticket-view-detail-row {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: #f7fbf9;
+    border: 1px solid #dde9e4;
+}
+
+.ticket-view-detail-row span {
+    display: block;
+    margin-bottom: 7px;
+    color: #70848d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.ticket-view-detail-row p {
+    margin: 0;
+    color: #1f2937;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ticket-view-section {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #e3ede8;
+}
+
+.ticket-view-section-soft {
+    background: #fcfefd;
+}
+
+.ticket-view-section-head {
+    margin-bottom: 14px;
+}
+
+.ticket-view-section-head p {
+    margin: 6px 0 0;
+    color: #6b7b86;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.ticket-view-feedback-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ticket-view-feedback-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: #f7fbf9;
+    border: 1px solid #dde9e4;
+}
+
+.ticket-view-feedback-dot {
+    width: 11px;
+    height: 11px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #36bfa4 0%, #7ccc7e 100%);
+    flex-shrink: 0;
+}
+
+.ticket-view-feedback-card p,
+.ticket-view-empty-copy {
+    margin: 0;
+    color: #4b5565;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.ticket-view-admin-block {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #e4efea;
+}
+
+.ticket-view-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ticket-view-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ticket-view-field label {
+    color: #244148;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.ticket-view-field select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid #d8e6e2;
+    border-radius: 16px;
+    background: #f8fbfb;
+    color: #1f2937;
+    font-size: 0.94rem;
+    outline: none;
+}
+
+.ticket-view-field select:focus {
+    border-color: #4ebaa3;
+    box-shadow: 0 0 0 4px rgba(78, 186, 163, 0.16);
+    background: #ffffff;
+}
+
+.ticket-view-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.ticket-view-submit,
+a.button.ticket-view-cancel {
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.ticket-view-submit {
+    border: 0;
+    background: linear-gradient(90deg, #29b99d 0%, #49c36f 100%);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.ticket-view-submit:hover {
+    background: linear-gradient(90deg, #24aa90 0%, #3eb665 100%);
+}
+
+a.button.ticket-view-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef8f1;
+    color: #2f5d59;
+    box-shadow: 0 8px 18px rgba(88, 132, 112, 0.08);
+}
+
+a.button.ticket-view-cancel:hover {
+    background: #e1f0e6;
+}
+
+@media (max-width: 980px) {
+    .profile-shell {
+        grid-template-columns: 1fr;
+        max-width: none;
+    }
+
+    .profile-summary-card {
+        min-height: auto;
+    }
+
+    .profile-form-card {
+        min-height: auto;
+    }
+
+    .ticket-compose-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-view-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .profile-page {
+        padding: 10px 0 24px;
+    }
+
+    .profile-summary-card,
+    .profile-form-card {
+        padding: 18px 16px;
+        border-radius: 22px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-save-button,
+    a.button.profile-cancel-button,
+    a.button.profile-back-link {
+        width: 100%;
+    }
+
+    .ticket-compose-side,
+    .ticket-compose-panel {
+        padding: 20px 16px;
+        border-radius: 22px;
+    }
+
+    .ticket-compose-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-compose-actions {
+        flex-direction: column;
+    }
+
+    .ticket-compose-submit,
+    a.button.ticket-compose-cancel,
+    a.button.ticket-compose-back {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ticket-view-hero,
+    .ticket-view-stage-body,
+    .ticket-view-section,
+    .ticket-view-summary-card {
+        padding: 20px 16px;
+        border-radius: 22px;
+    }
+
+    .ticket-view-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ticket-view-summary-grid,
+    .ticket-view-detail-list,
+    .ticket-view-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-view-stage {
+        grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .ticket-view-actions {
+        flex-direction: column;
+    }
+
+    .ticket-view-submit,
+    a.button.ticket-view-cancel,
+    a.button.ticket-view-back {
+        width: 100%;
+        justify-content: center;
+    }
+}
